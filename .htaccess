@@ -1,0 +1,31 @@
+﻿<?php
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_NAME', 'malong_company');
+define('SITE_URL', 'http://localhost/malong-company/');
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+function getDB() {
+    return new mysqli(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+}
+?>"@ | Out-File -Encoding UTF8 config.php
+
+# header.php 생성
+@"
+<?php
+// header.php
+?>"@ | Out-File -Encoding UTF8 header.php
+
+# footer.php 생성
+@"
+<?php
+// footer.php
+?>"@ | Out-File -Encoding UTF8 footer.php
+
+# .htaccess 생성
+@"
+# .htaccess
